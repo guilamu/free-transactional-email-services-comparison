@@ -4,25 +4,30 @@
 
 **[View Live Site →](https://guilamu.github.io/free-transactional-email-services-comparison/)**
 
-[![Data Update](https://github.com/guilamu/free-transactional-email-services-comparison/actions/workflows/update-data.yml/badge.svg)](https://github.com/guilamu/free-transactional-email-services-comparison/actions)
+[![Data Update](https://github.com/guilamu/free-transactional-email-services-comparison/actions/workflows/scraper.yml/badge.svg)](https://github.com/guilamu/free-transactional-email-services-comparison/actions)
 
 ## 🎯 What is this and why?
 
-A simple, transparent comparison of **renewable free tier limits** built to save time for developers choosing transactional email providers. Inspired by frustration with outdated comparison posts and affiliate-heavy "reviews.". Perfect for indie hackers, startups, and developers choosing an email provider without wading through marketing pages. 
+A simple, transparent comparison of **renewable free tier limits** built to save time for developers choosing transactional email providers. Inspired by frustration with outdated comparison posts and affiliate-heavy "reviews". Perfect for indie hackers, startups, and developers choosing an email provider without wading through marketing pages. 
 
 
 ### Key features
 - ✅ **Live scraped data** — Daily updates from official pricing pages
-- ✅ **Transparent fallbacks** — Clear labels when scraping fails
+- ✅ **Transparent fallbacks** — When a page cannot be read, the last known value is kept and labelled "manual value"
+- ✅ **Honest figures** — Limits derived from the other one (×30 or ÷30) are marked with ≈
 - ✅ **No affiliate links** — Direct links to official pricing only
 - ✅ **Open source** — Contribute parsers, suggest providers, or audit the data
 
 ## 📊 What's included?
 
-Only services with **renewable free tiers** are listed—no one-time trials or credit-only promos. Currently tracking **12 providers**:
+Only services with **renewable free tiers** are listed—no one-time trials or credit-only promos. Currently tracking **18 providers**:
 
+- AgentiSend
+- Bavimail
 - Brevo (Sendinblue)
 - EmailLabs
+- Emitlo
+- Lettermint
 - MailerSend
 - Maileroo
 - Mailgun
@@ -31,32 +36,34 @@ Only services with **renewable free tiers** are listed—no one-time trials or c
 - Postmark
 - Resend
 - SMTP2GO
+- SMTPfast
 - SendPulse
+- Sendkit
 - Sweego
 
 ## 🛠️ How it works
 
 1. **Scraper** (`scraper.js`) fetches pricing pages daily via GitHub Actions
 2. **Parser** extracts daily/monthly limits using provider-specific regex patterns
-3. **Fallback** uses curated data when scraping fails (labeled "Static")
-4. **Frontend** (`index.html`) displays the comparison table with live/static badges
+3. **Fallback** keeps the last known values when a page cannot be read (labelled "manual value")
+4. **Builder** (`build-page.js`) writes the table into `index.html`, so the page is static HTML (readable without JavaScript and by search engines); a small script adds sorting and filtering
 
 ### Data flow
-Pricing pages → Node scraper → data.json → GitHub Pages → You
+Pricing pages → scraper.js → data.json + providers.json → build-page.js → index.html → GitHub Pages
 
 
 ## 🚀 Running locally
 
-- Clone the repo
-- git clone https://github.com/guilamu/free-transactional-email-services-comparison.git
-- cd free-transactional-email-services-comparison
-- Install dependencies
-- npm install
-- Run the scraper
-- node scraper.js
-- Serve locally
-- npx http-server
-- Open http://localhost:8080
+Requires Node.js 18 or later (no dependencies).
+
+```
+git clone https://github.com/guilamu/free-transactional-email-services-comparison.git
+cd free-transactional-email-services-comparison
+node scraper.js      # refresh data.json
+node build-page.js   # write the table into index.html
+```
+
+Then open `index.html` in a browser.
 
 ## 🤝 Contributing
 
@@ -65,18 +72,18 @@ Contributions are welcome! Here's how to help:
 ### Add a new provider
 
 1. Check if it offers a **renewable free tier** (not trial-only)
-2. [Open an issue with:](https://github.com/guilamu/free-transactional-email-services-comparison/issues/new?template=bug_report.md)
+2. [Open an issue with:](https://github.com/guilamu/free-transactional-email-services-comparison/issues/new?template=feature_request.md)
    - Provider name
    - Pricing page URL
    - Free tier details (daily/monthly limits)
 3. Or submit a PR with:
-   - Parser code in `scraper.js` (see existing examples)
-   - Fallback entry in `fallbackData`
-   - Note (≤100 chars) in `notes.js`
+   - Parser code in `extractFromText()` and an entry in `servicesToScrape` (`scraper.js`)
+   - Curated entry in `fallbackData` (used until the first successful scrape)
+   - Note (≤100 chars) and EU flag in `providers.json`
 
 ### Fix incorrect data
 
-1. [Open an issue with:](https://github.com/guilamu/free-transactional-email-services-comparison/issues/new?template=feature_request.md)
+1. [Open an issue with:](https://github.com/guilamu/free-transactional-email-services-comparison/issues/new?template=bug_report.md)
    - Provider name
    - Current vs. correct limits
    - Link to official source
@@ -90,37 +97,38 @@ Contributions are welcome! Here's how to help:
 ## 📂 Project structure
 <pre>
 ├── scraper.js # Main scraper with provider-specific parsers
-├── notes.js # Human-curated provider notes
-├── index.html # Frontend comparison table
+├── providers.json # Human-curated notes and EU flag per provider
+├── build-page.js # Renders data.json into index.html
+├── update-readme.js # Refreshes the provider list below
+├── index.html # The comparison page (table generated by build-page.js)
 ├── data.json # Generated daily data (committed to repo)
 ├── .github/
 │ └── workflows/
-│ └── update-data.yml # Daily cron job
+│ └── scraper.yml # Daily cron job
 └── README.md
 </pre>
 
 ## 🧩 Parser anatomy
 
 Each provider has a custom parser in `extractFromText()`:
-```// Example: Maileroo parser
-if (name === 'Maileroo') {
-const page = text.replace(/\s+/g, ' ');
-// Target "up to 3,000 outbound emails per month"
-const monthlyOutbound = page.match(/up\sto\s(\d{1,3}(?:,\d{3}))\soutbound\semails?\s(?:per|/)\s*month/i);
-if (monthlyOutbound) {
-const monthly = parseInt(monthlyOutbound.replace(/,/g, ''), 10);
-return {
-dailyLimit: Math.floor(monthly / 30),
-monthlyLimit: monthly,
-note: null
-};
-}
-return null; // Falls back to curated data
+
+```js
+// Example: Sendkit parser
+if (name === 'Sendkit') {
+  const page = toPlain(text); // HTML -> plain text, whitespace collapsed
+  // "Free $0 /month ... 3,000 emails/month" and "Free plan is limited to 100 emails per day"
+  const m = page.match(/Free\s*\$0\s*\/\s*month[^]{0,200}?(\d[\d,]*)\s*emails\s*\/\s*month/i);
+  const d = page.match(/Free\s*plan\s*is\s*limited\s*to\s*(\d[\d,]*)\s*emails\s*per\s*day/i);
+  if (m && d) return { dailyLimit: num(d[1]), monthlyLimit: num(m[1]), note: null };
+  return null; // keeps the last known values
 }
 ```
+
+Return `dailyLimit: null` when the provider has no daily cap, and `estimated: 'daily'` or `'monthly'` when one figure is computed from the other.
+
 ## ⚙️ Automation
 
-GitHub Actions runs `scraper.js` daily at 2 AM UTC: - name: Update Pricing Data on: schedule: - cron: '0 2 * * *' # Daily at 2 AM UTC workflow_dispatch: # Manual trigger Results are committed back to the repo and deployed via GitHub Pages.
+GitHub Actions (`.github/workflows/scraper.yml`) runs daily at 6 AM UTC, and on demand: it runs `scraper.js`, `build-page.js` and `update-readme.js`, then commits `data.json`, `index.html` and `README.md`. GitHub Pages serves the result.
 
 ## 🔍 Data format
 
@@ -129,12 +137,14 @@ GitHub Actions runs `scraper.js` daily at 2 AM UTC: - name: Update Pricing Data 
 [
 {
 "name": "Mailgun",
-"dailyLimit": 100,
-"monthlyLimit": 5000,
 "url": "https://www.mailgun.com/pricing/",
+"dailyLimit": 100,        // null = no daily cap
+"monthlyLimit": 3000,
+"estimated": "monthly",   // "daily" | "monthly" | null: which figure is derived
+"lastScraped": "2026-12-10T06:00:00.000Z",
 "scrapedSuccessfully": true,
-"lastScraped": "2025-10-25T02:00:00.000Z",
-"lastChanged": "2025-10-20T02:00:00.000Z"
+"lastChanged": null,
+"previousMonthlyLimit": null
 }
 ]
 ```

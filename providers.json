@@ -1,0 +1,20 @@
+{
+  "SendPulse": { "eu": false, "note": "SMTP + API, automations and SMS; multilingual support." },
+  "Brevo (Sendinblue)": { "eu": true, "note": "Marketing suite with CRM and automation; EU hosting." },
+  "EmailLabs": { "eu": true, "note": "SMTP + API; CSA certified; 1-day logs; dedicated IP." },
+  "Mailjet": { "eu": true, "note": "Team collaboration on templates; EU data centers." },
+  "Mailtrap": { "eu": false, "note": "Email API/SMTP plan; logs, webhooks, templates; inbound included." },
+  "Mailgun": { "eu": false, "note": "Developer-oriented API, routes and webhooks; no credit card required." },
+  "Resend": { "eu": false, "note": "API and SDKs, React Email integration." },
+  "Sweego": { "eu": true, "note": "Email + SMS; test mode, webhooks, templates; 7-day logs." },
+  "Maileroo": { "eu": false, "note": "SMTP + API, 2 domains, 1,000 inbound emails/month included." },
+  "SMTP2GO": { "eu": false, "note": "SMTP relay with detailed logs; easy setup." },
+  "MailerSend": { "eu": false, "note": "Inbound routing, templates, granular roles and tokens." },
+  "Postmark": { "eu": false, "note": "Free Developer plan; strong deliverability, event and template tools." },
+  "Emitlo": { "eu": false, "note": "Private beta. 12,000/month for early sign-ups; 3 domains, 14-day logs, 50/hour." },
+  "Bavimail": { "eu": false, "note": "Sending + receiving; 1 domain, 3 inboxes per domain, 1 webhook; no credit card." },
+  "AgentiSend": { "eu": false, "note": "Resend-compatible API; 3 domains, 7-day logs, per-key budgets; no card." },
+  "SMTPfast": { "eu": false, "note": "SMTP + API; 1 domain, 30-day content retention." },
+  "Sendkit": { "eu": false, "note": "SMTP + API; 1 domain, 7-day logs, 20 API requests/hour on free." },
+  "Lettermint": { "eu": true, "note": "SMTP + API; 1 domain, 1 user; no credit card." }
+}

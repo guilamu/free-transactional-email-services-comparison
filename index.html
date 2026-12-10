@@ -1,220 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Free Transactional Email Services Comparison</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free transactional email services: free tier limits compared</title>
+  <meta name="description" content="Daily and monthly limits of the permanent free tiers of transactional email providers (SMTP and API), read from their pricing pages every day.">
+  <meta property="og:title" content="Free transactional email services: free tier limits compared">
+  <meta property="og:description" content="Daily and monthly limits of permanent free tiers, read from each provider's pricing page every day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://guilamu.github.io/free-transactional-email-services-comparison/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='3' fill='%231f5fbf'/%3E%3Cpath d='M4 9l12 9 12-9' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light dark">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      background-size: 400% 400%;
-      animation: gradient 15s ease infinite;
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f6f8;
+      --text: #16181d;
+      --muted: #565d69;
+      --rule: #dfe3e8;
+      --accent: #1f5fbf;
+      --up: #17703a;
+      --down: #b42318;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111316;
+        --surface: #1a1d21;
+        --text: #e9ebee;
+        --muted: #a4abb6;
+        --rule: #2d3238;
+        --accent: #86b4ff;
+        --up: #6fcf8f;
+        --down: #ff8a80;
       }
-      @keyframes gradient {
-          0% {
-              background-position: 0% 50%;
-          }
-          50% {
-              background-position: 100% 50%;
-          }
-          100% {
-              background-position: 0% 50%;
-          }
-      }
-    .container {
-      max-width: 1200px; margin: 0 auto; background: #fff;
-      border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); overflow: hidden;
     }
-    header {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: #fff; padding: 40px 30px; text-align: center;
-    }
-    h1 { font-size: 2rem; margin-bottom: 10px; }
-    .subtitle { opacity: 0.95; font-size: 1rem; }
-    .last-update {
-      background: #f8f9fa; padding: 15px 30px; border-bottom: 1px solid #e9ecef;
-      font-size: 0.9rem; color: #6c757d;
-    }
-    .table-container { overflow-x: auto; padding: 30px; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td {
-      padding: 12px; text-align: left; border-bottom: 1px solid #e9ecef; font-size: 0.9rem;
-    }
-    th {
-      background: #f8f9fa; font-weight: 600; color: #495057; position: sticky; top: 0;
-      text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px;
-    }
-    tr:hover { background: #f8f9fa; }
-    td:nth-child(2), td:nth-child(3) { font-weight: 600; color: #667eea; }
-    .service-name { font-weight: 600; color: #212529; }
-    .service-link { color: #667eea; text-decoration: none; font-size: 0.85rem; margin-left: 5px; }
-    .service-link:hover { text-decoration: underline; }
-    .note { font-size: 0.8rem; color: #6c757d; font-style: italic; line-height: 1.3; }
-    .status-badge {
-      display: inline-block; padding: 2px 8px; border-radius: 12px;
-      font-size: 0.75rem; font-weight: 600;
-    }
-    .status-scraped { background: #d4edda; color: #155724; }
-    .status-fallback { background: #fff3cd; color: #856404; }
-    .date-cell { font-size: 0.85rem; color: #6c757d; }
-    .loading { text-align: center; padding: 60px 30px; color: #6c757d; }
-    
-    /* NEW STYLES FOR TREND ARROWS */
-    .trend-arrow {
-      margin-left: 6px;
-      font-weight: bold;
-      cursor: help;
-      text-decoration: none;
-      font-size: 1rem;
-      vertical-align: middle;
-    }
-    .trend-up { color: #28a745; }
-    .trend-down { color: #dc3545; }
 
-    footer {
-      background: #f8f9fa; padding: 20px 30px; text-align: center;
-      font-size: 0.85rem; color: #6c757d; border-top: 1px solid #e9ecef;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
-    @media (max-width: 768px) {
+    a { color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header { padding: 48px 0 24px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+    .lead { margin: 0; max-width: 62ch; color: var(--muted); font-size: 1.0625rem; }
+    .lead strong { color: var(--text); font-weight: 600; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+      padding: 16px 0; border-top: 1px solid var(--rule);
+    }
+    .toolbar label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; }
+    .toolbar input[type="search"] {
+      font: inherit; font-size: 0.9375rem; color: var(--text); background: var(--bg);
+      border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; width: 220px;
+    }
+    .toolbar input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+    .toolbar .status { margin-left: auto; color: var(--muted); font-size: 0.875rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+    thead th {
+      position: sticky; top: 0; z-index: 1;
+      background: var(--bg); border-bottom: 2px solid var(--text);
+      text-align: left; font-weight: 600; font-size: 0.875rem; padding: 0;
+    }
+    thead th.num { text-align: right; }
+    thead button, thead .static {
+      display: block; width: 100%; padding: 10px 12px;
+      font: inherit; color: inherit; text-align: inherit;
+      background: none; border: 0; cursor: pointer;
+    }
+    thead .static { cursor: default; }
+    thead button:hover { color: var(--accent); }
+    thead button::after { content: ""; display: inline-block; width: 1em; margin-left: 4px; color: var(--accent); }
+    thead th[aria-sort="descending"] button::after { content: "↓"; }
+    thead th[aria-sort="ascending"] button::after { content: "↑"; }
+
+    tbody th, tbody td { padding: 12px; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; }
+    tbody th { font-weight: 600; white-space: nowrap; }
+    tbody th a { color: var(--text); text-decoration-color: var(--rule); text-underline-offset: 3px; }
+    tbody th a:hover { color: var(--accent); text-decoration-color: currentColor; }
+    tbody tr:hover { background: var(--surface); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.num:nth-child(3) { font-weight: 600; }
+    .note { color: var(--muted); min-width: 220px; }
+    .date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.8125rem; }
+    abbr { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+    .tag {
+      display: inline-block; margin-left: 6px; padding: 0 5px;
+      border: 1px solid var(--rule); border-radius: 4px;
+      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.05em; color: var(--muted);
+      vertical-align: 2px;
+    }
+    .delta { display: block; font-size: 0.8125rem; font-weight: 600; }
+    .delta.up { color: var(--up); }
+    .delta.down { color: var(--down); }
+    .empty { padding: 24px 12px; color: var(--muted); }
+
+    .legend { margin: 16px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.875rem; }
+    .legend li + li { margin-top: 4px; }
+
+    footer { margin-top: 48px; padding: 24px 0 48px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; }
+    footer p { margin: 0 0 8px; }
+
+    @media (max-width: 760px) {
+      header { padding-top: 32px; }
       h1 { font-size: 1.5rem; }
-      th, td { padding: 8px 6px; font-size: 0.8rem; }
-      .table-container { padding: 15px; }
-      #pricesTable th:nth-child(4),
-      #pricesTable td:nth-child(4) { display: none; }
+      .toolbar input[type="search"] { width: 100%; }
+      .toolbar label:first-child { flex: 1 1 100%; }
+      .toolbar .status { margin-left: 0; }
+      thead { display: none; }
+      table, tbody, tr, tbody th, tbody td { display: block; }
+      tbody tr { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+      tbody tr:hover { background: none; }
+      tbody th, tbody td { border: 0; padding: 2px 0; text-align: left; }
+      tbody th { font-size: 1.0625rem; margin-bottom: 6px; }
+      tbody td { display: flex; gap: 12px; }
+      tbody td::before { content: attr(data-label); flex: 0 0 96px; color: var(--muted); font-weight: 400; }
+      tbody td.num { text-align: left; }
+      .note { min-width: 0; }
+      .delta { display: inline; margin-left: 6px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <h1>📧 Free Transactional Email Services</h1>
-        <p class="subtitle">Compare free tier limits across <span id="providerCount">…</span> providers • Updated daily • No affiliate links</p>
+      <h1>Free transactional email services</h1>
+      <p class="lead">Free-tier limits of <strong><!-- build:count -->18<!-- /build:count --> providers</strong> that offer a renewable free plan (no trial, no one-off credits). Figures are read from each provider's pricing page every day. Links go straight to those pages, without affiliate tracking.</p>
     </header>
 
-    <div class="last-update">
-      Last check: <strong><span id="lastUpdate">Loading...</span></strong>
+    <div class="toolbar" role="search">
+      <label>Filter <input type="search" id="q" placeholder="Provider name" autocomplete="off"></label>
+      <label><input type="checkbox" id="eu"> EU-based only</label>
+      <span class="status" id="status" aria-live="polite">Last check: <!-- build:lastcheck --><time datetime="2026-12-10T12:16:06.518Z">Dec 10, 2026</time><!-- /build:lastcheck --></span>
     </div>
 
-    <div class="table-container">
-      <div id="loading" class="loading">Loading pricing data...</div>
-      <table id="pricesTable" style="display:none;">
-        <thead>
-          <tr>
-            <th>Service</th>
-            <th>Emails/Day</th>
-            <th>Emails/Month</th>
-            <th>Notes</th>
-            <th>Status</th>
-            <th>Last Updated</th>
-            <th>Last Change</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
+    <table id="providers">
+      <thead>
+        <tr>
+          <th scope="col" data-key="name"><button type="button">Provider</button></th>
+          <th scope="col" class="num" data-key="daily"><button type="button">Per day</button></th>
+          <th scope="col" class="num" data-key="monthly" aria-sort="descending"><button type="button">Per month</button></th>
+          <th scope="col"><span class="static">Notes</span></th>
+          <th scope="col"><span class="static">Checked</span></th>
+          <th scope="col" data-key="changed"><button type="button">Last change</button></th>
+        </tr>
+      </thead>
+      <tbody><!-- build:rows -->
+        <tr data-name="sendpulse" data-daily="400" data-monthly="12000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://sendpulse.com/prices/smtp" rel="noopener">SendPulse</a></th>
+          <td class="num" data-label="Per day"><abbr title="Derived from the other limit, not published by the provider">≈ 400</abbr></td>
+          <td class="num" data-label="Per month">12,000</td>
+          <td class="note" data-label="Notes">SMTP + API, automations and SMS; multilingual support.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="brevo (sendinblue)" data-daily="300" data-monthly="9000" data-eu="1" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://www.brevo.com/pricing/" rel="noopener">Brevo (Sendinblue)</a> <span class="tag" title="EU-based company">EU</span></th>
+          <td class="num" data-label="Per day">300</td>
+          <td class="num" data-label="Per month"><abbr title="Derived from the other limit, not published by the provider">≈ 9,000</abbr></td>
+          <td class="note" data-label="Notes">Marketing suite with CRM and automation; EU hosting.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="emaillabs" data-daily="300" data-monthly="9000" data-eu="1" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://emaillabs.io/en/plan-comparison/" rel="noopener">EmailLabs</a> <span class="tag" title="EU-based company">EU</span></th>
+          <td class="num" data-label="Per day">300</td>
+          <td class="num" data-label="Per month">9,000</td>
+          <td class="note" data-label="Notes">SMTP + API; CSA certified; 1-day logs; dedicated IP.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="bavimail" data-daily="200" data-monthly="6000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://bavimail.com/pricing" rel="noopener">Bavimail</a></th>
+          <td class="num" data-label="Per day">200</td>
+          <td class="num" data-label="Per month">6,000</td>
+          <td class="note" data-label="Notes">Sending + receiving; 1 domain, 3 inboxes per domain, 1 webhook; no credit card.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="mailjet" data-daily="200" data-monthly="6000" data-eu="1" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://www.mailjet.com/pricing/" rel="noopener">Mailjet</a> <span class="tag" title="EU-based company">EU</span></th>
+          <td class="num" data-label="Per day">200</td>
+          <td class="num" data-label="Per month">6,000</td>
+          <td class="note" data-label="Notes">Team collaboration on templates; EU data centers.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="agentisend" data-daily="170" data-monthly="5000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://agentisend.com/pricing" rel="noopener">AgentiSend</a></th>
+          <td class="num" data-label="Per day">170</td>
+          <td class="num" data-label="Per month">5,000</td>
+          <td class="note" data-label="Notes">Resend-compatible API; 3 domains, 7-day logs, per-key budgets; no card.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="mailtrap" data-daily="150" data-monthly="4000" data-eu="0" data-changed="2026-04-10T07:22:08.276Z">
+          <th scope="row" data-label="Provider"><a href="https://mailtrap.io/pricing/" rel="noopener">Mailtrap</a></th>
+          <td class="num" data-label="Per day">150</td>
+          <td class="num" data-label="Per month">4,000</td>
+          <td class="note" data-label="Notes">Email API/SMTP plan; logs, webhooks, templates; inbound included.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change">Apr 10, 2026 <span class="delta up" title="Previously 1,000/month">+3,000/mo</span></td>
+        </tr>
+        <tr data-name="maileroo" data-daily="3000" data-monthly="3000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://maileroo.com/pricing" rel="noopener">Maileroo</a></th>
+          <td class="num" data-label="Per day"><span class="muted">No cap</span></td>
+          <td class="num" data-label="Per month">3,000</td>
+          <td class="note" data-label="Notes">SMTP + API, 2 domains, 1,000 inbound emails/month included.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="mailgun" data-daily="100" data-monthly="3000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://www.mailgun.com/pricing/" rel="noopener">Mailgun</a></th>
+          <td class="num" data-label="Per day">100</td>
+          <td class="num" data-label="Per month"><abbr title="Derived from the other limit, not published by the provider">≈ 3,000</abbr></td>
+          <td class="note" data-label="Notes">Developer-oriented API, routes and webhooks; no credit card required.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="resend" data-daily="100" data-monthly="3000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://resend.com/pricing" rel="noopener">Resend</a></th>
+          <td class="num" data-label="Per day">100</td>
+          <td class="num" data-label="Per month">3,000</td>
+          <td class="note" data-label="Notes">API and SDKs, React Email integration.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="sendkit" data-daily="100" data-monthly="3000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://sendkit.dev/en/pricing" rel="noopener">Sendkit</a></th>
+          <td class="num" data-label="Per day">100</td>
+          <td class="num" data-label="Per month">3,000</td>
+          <td class="note" data-label="Notes">SMTP + API; 1 domain, 7-day logs, 20 API requests/hour on free.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="smtpfast" data-daily="3000" data-monthly="3000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://smtpfa.st/pricing" rel="noopener">SMTPfast</a></th>
+          <td class="num" data-label="Per day"><span class="muted">No cap</span></td>
+          <td class="num" data-label="Per month">3,000</td>
+          <td class="note" data-label="Notes">SMTP + API; 1 domain, 30-day content retention.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="sweego" data-daily="100" data-monthly="3000" data-eu="1" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://www.sweego.io/pricing" rel="noopener">Sweego</a> <span class="tag" title="EU-based company">EU</span></th>
+          <td class="num" data-label="Per day">100</td>
+          <td class="num" data-label="Per month"><abbr title="Derived from the other limit, not published by the provider">≈ 3,000</abbr></td>
+          <td class="note" data-label="Notes">Email + SMS; test mode, webhooks, templates; 7-day logs.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="emitlo" data-daily="400" data-monthly="2000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://emitlo.com/en/" rel="noopener">Emitlo</a></th>
+          <td class="num" data-label="Per day">400</td>
+          <td class="num" data-label="Per month">2,000</td>
+          <td class="note" data-label="Notes">Private beta. 12,000/month for early sign-ups; 3 domains, 14-day logs, 50/hour.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="smtp2go" data-daily="200" data-monthly="1000" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://www.smtp2go.com/pricing/" rel="noopener">SMTP2GO</a></th>
+          <td class="num" data-label="Per day">200</td>
+          <td class="num" data-label="Per month">1,000</td>
+          <td class="note" data-label="Notes">SMTP relay with detailed logs; easy setup.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="mailersend" data-daily="100" data-monthly="500" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://www.mailersend.com/help/plans-features-and-limits" rel="noopener">MailerSend</a></th>
+          <td class="num" data-label="Per day">100</td>
+          <td class="num" data-label="Per month">500</td>
+          <td class="note" data-label="Notes">Inbound routing, templates, granular roles and tokens.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="lettermint" data-daily="300" data-monthly="300" data-eu="1" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://lettermint.co/pricing" rel="noopener">Lettermint</a> <span class="tag" title="EU-based company">EU</span></th>
+          <td class="num" data-label="Per day"><span class="muted">No cap</span></td>
+          <td class="num" data-label="Per month">300</td>
+          <td class="note" data-label="Notes">SMTP + API; 1 domain, 1 user; no credit card.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <tr data-name="postmark" data-daily="100" data-monthly="100" data-eu="0" data-changed="">
+          <th scope="row" data-label="Provider"><a href="https://postmarkapp.com/pricing" rel="noopener">Postmark</a></th>
+          <td class="num" data-label="Per day"><span class="muted">No cap</span></td>
+          <td class="num" data-label="Per month">100</td>
+          <td class="note" data-label="Notes">Free Developer plan; strong deliverability, event and template tools.</td>
+          <td class="date" data-label="Checked">Dec 10, 2026</td>
+          <td class="date" data-label="Last change"><span class="muted">—</span></td>
+        </tr>
+        <!-- /build:rows --></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No provider matches these filters.</p>
+
+    <ul class="legend">
+      <li><strong>≈</strong> Derived from the other limit (×30 or ÷30); the provider publishes only one of the two.</li>
+      <li><strong>No cap</strong>: no daily limit, only the monthly one.</li>
+      <li><strong>Manual value</strong>: the pricing page could not be read automatically; the figure was last confirmed on the date shown.</li>
+    </ul>
 
     <footer>
-      <p><strong>Legend:</strong> <span class="status-badge status-scraped">Live</span> = Automatically scraped • <span class="status-badge status-fallback">Static</span> = Using fallback data</p>
-      <p style="margin-top:10px;">Data auto-updated daily via GitHub Actions • Always verify on provider sites</p>
-      <p style="margin-top:15px;">
-        <a href="https://github.com/guilamu/free-transactional-email-services-comparison/issues/new/choose" 
-           target="_blank" 
-           style="color:#667eea;font-weight:500;">
-          Found an issue or want to suggest a provider? ↗
-        </a>
+      <p>Plans change without notice: confirm the limits on the provider's site before choosing one.</p>
+      <p>
+        <a href="https://github.com/guilamu/free-transactional-email-services-comparison/issues/new?template=bug_report.md">Report incorrect data</a>
+        &nbsp;&nbsp;
+        <a href="https://github.com/guilamu/free-transactional-email-services-comparison/issues/new?template=feature_request.md">Suggest a provider</a>
+        &nbsp;&nbsp;
+        <a href="https://github.com/guilamu/free-transactional-email-services-comparison">Source code and data</a>
       </p>
     </footer>
+  </div>
 
-</div>
+  <script>
+    (function () {
+      const table = document.getElementById('providers');
+      const tbody = table.tBodies[0];
+      const rows = Array.from(tbody.rows);
+      const q = document.getElementById('q');
+      const eu = document.getElementById('eu');
+      const empty = document.getElementById('empty');
+      const status = document.getElementById('status');
+      const lastCheck = status.innerHTML;
 
-<!-- IMPORTANT: Load notes.js first -->
-<script src="notes.js"></script>
+      function filter() {
+        const term = q.value.trim().toLowerCase();
+        let shown = 0;
+        rows.forEach(r => {
+          const ok = (!term || r.dataset.name.includes(term)) && (!eu.checked || r.dataset.eu === '1');
+          r.hidden = !ok;
+          if (ok) shown++;
+        });
+        empty.hidden = shown > 0;
+        status.innerHTML = (term || eu.checked) ? `${shown} of ${rows.length} providers shown` : lastCheck;
+      }
 
-<script>
-  // Safe fallback if notes.js fails to load
-  window.providerNotes = window.providerNotes || {};
+      function sort(th) {
+        const key = th.dataset.key;
+        const current = th.getAttribute('aria-sort');
+        // Numbers and dates start with the largest/most recent, names with A
+        const firstDir = key === 'name' ? 'ascending' : 'descending';
+        const dir = current ? (current === 'ascending' ? 'descending' : 'ascending') : firstDir;
+        table.querySelectorAll('thead th[aria-sort]').forEach(h => h.removeAttribute('aria-sort'));
+        th.setAttribute('aria-sort', dir);
+        const sign = dir === 'ascending' ? 1 : -1;
+        const val = r => key === 'name' ? r.dataset.name
+          : key === 'changed' ? (r.dataset.changed || '')
+          : Number(r.dataset[key]);
+        rows.slice().sort((a, b) => {
+          const x = val(a), y = val(b);
+          const c = typeof x === 'number' ? x - y : x.localeCompare(y);
+          return c * sign || a.dataset.name.localeCompare(b.dataset.name);
+        }).forEach(r => tbody.appendChild(r));
+      }
 
-  function formatDate(isoString) {
-    if (!isoString) return 'Never';
-    const d = new Date(isoString);
-    return d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
-  }
-
-  function formatDateTime(isoString) {
-    const d = new Date(isoString);
-    return d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
-  }
-
-  fetch('data.json')
-    .then(r => r.json())
-    .then(data => {
-      const tbody = document.querySelector('#pricesTable tbody');
-      const lastUpdate = data[0]?.lastScraped || new Date().toISOString();
-      document.getElementById('lastUpdate').textContent = formatDateTime(lastUpdate);
-      document.getElementById('providerCount').textContent = data.length;
-
-      data.forEach(service => {
-        const row = tbody.insertRow();
-
-        const nameCell = row.insertCell(0);
-        nameCell.innerHTML = `
-          <span class="service-name">${service.name}</span>
-          <a href="${service.url}" target="_blank" class="service-link" title="Visit pricing page">↗</a>
-        `;
-
-        row.insertCell(1).textContent = service.dailyLimit ? service.dailyLimit.toLocaleString() : 'N/A';
-        row.insertCell(2).textContent = service.monthlyLimit ? service.monthlyLimit.toLocaleString() : 'N/A';
-
-        const noteCell = row.insertCell(3);
-        const note = window.providerNotes[service.name] || '';
-        noteCell.innerHTML = note ? `<span class="note">${note}</span>` : '';
-
-        const statusCell = row.insertCell(4);
-        const statusClass = service.scrapedSuccessfully ? 'status-scraped' : 'status-fallback';
-        const statusText = service.scrapedSuccessfully ? 'Live' : 'Static';
-        statusCell.innerHTML = `<span class="status-badge ${statusClass}">${statusText}</span>`;
-
-        const upd = row.insertCell(5);
-        upd.className = 'date-cell';
-        upd.textContent = formatDate(service.lastScraped);
-
-        // CHANGED: Logic for Last Change column with Arrows
-        const chg = row.insertCell(6);
-        chg.className = 'date-cell';
-        
-        let content = formatDate(service.lastChanged);
-
-        // Check if we have previous limit data to compare
-        if (typeof service.previousMonthlyLimit === 'number' && service.monthlyLimit) {
-          const current = service.monthlyLimit;
-          const previous = service.previousMonthlyLimit;
-          const diff = current - previous;
-
-          if (diff !== 0) {
-            const direction = diff > 0 ? 'up' : 'down';
-            const arrowChar = diff > 0 ? '↑' : '↓';
-            const colorClass = diff > 0 ? 'trend-up' : 'trend-down';
-            const diffText = diff > 0 ? `+${diff.toLocaleString()}` : diff.toLocaleString();
-            
-            // Tooltip with details
-            const tooltip = `Previous: ${previous.toLocaleString()} emails/month (${diffText})`;
-
-            content += `<span class="trend-arrow ${colorClass}" title="${tooltip}">${arrowChar}</span>`;
-          }
-        }
-        chg.innerHTML = content;
-      });
-
-      document.getElementById('loading').style.display = 'none';
-      document.getElementById('pricesTable').style.display = 'table';
-    })
-    .catch(err => {
-      document.getElementById('loading').innerHTML =
-        '<p style="color:red;">Error loading data. Please try again later.</p>';
-      console.error('Error fetching data:', err);
-    });
-</script>
+      table.querySelectorAll('thead th[data-key] button').forEach(b =>
+        b.addEventListener('click', () => sort(b.parentElement)));
+      q.addEventListener('input', filter);
+      eu.addEventListener('change', filter);
+    })();
+  </script>
 </body>
 </html>

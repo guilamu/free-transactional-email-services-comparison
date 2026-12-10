@@ -4,120 +4,197 @@
     "url": "https://sendpulse.com/prices/smtp",
     "dailyLimit": 400,
     "monthlyLimit": 12000,
-    "note": null,
-    "lastScraped": "2026-12-09T19:53:15.015Z",
+    "estimated": "daily",
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "Brevo (Sendinblue)",
     "url": "https://www.brevo.com/pricing/",
     "dailyLimit": 300,
     "monthlyLimit": 9000,
-    "note": null,
-    "lastScraped": "2026-12-09T19:53:24.247Z",
+    "estimated": "monthly",
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "EmailLabs",
     "url": "https://emaillabs.io/en/plan-comparison/",
     "dailyLimit": 300,
     "monthlyLimit": 9000,
-    "note": null,
-    "lastScraped": "2026-12-09T19:53:42.739Z",
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
+  },
+  {
+    "name": "Bavimail",
+    "url": "https://bavimail.com/pricing",
+    "dailyLimit": 200,
+    "monthlyLimit": 6000,
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "scrapedSuccessfully": true,
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "Mailjet",
     "url": "https://www.mailjet.com/pricing/",
     "dailyLimit": 200,
     "monthlyLimit": 6000,
-    "note": null,
-    "lastScraped": "2026-12-09T19:53:26.485Z",
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
+  },
+  {
+    "name": "AgentiSend",
+    "url": "https://agentisend.com/pricing",
+    "dailyLimit": 170,
+    "monthlyLimit": 5000,
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "scrapedSuccessfully": true,
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "Mailtrap",
     "url": "https://mailtrap.io/pricing/",
     "dailyLimit": 150,
     "monthlyLimit": 4000,
-    "note": "Email API/SMTP",
-    "lastScraped": "2026-12-09T19:53:31.256Z",
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
     "lastChanged": "2026-04-10T07:22:08.276Z",
     "previousMonthlyLimit": 1000
+  },
+  {
+    "name": "Maileroo",
+    "url": "https://maileroo.com/pricing",
+    "dailyLimit": null,
+    "monthlyLimit": 3000,
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "scrapedSuccessfully": true,
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "Mailgun",
     "url": "https://www.mailgun.com/pricing/",
     "dailyLimit": 100,
     "monthlyLimit": 3000,
-    "note": "Free plan - no credit card required",
-    "lastScraped": "2026-12-09T19:53:17.190Z",
+    "estimated": "monthly",
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "Resend",
     "url": "https://resend.com/pricing",
     "dailyLimit": 100,
     "monthlyLimit": 3000,
-    "note": null,
-    "lastScraped": "2026-12-09T19:53:22.108Z",
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
+  },
+  {
+    "name": "Sendkit",
+    "url": "https://sendkit.dev/en/pricing",
+    "dailyLimit": 100,
+    "monthlyLimit": 3000,
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "scrapedSuccessfully": true,
+    "lastChanged": null,
+    "previousMonthlyLimit": null
+  },
+  {
+    "name": "SMTPfast",
+    "url": "https://smtpfa.st/pricing",
+    "dailyLimit": null,
+    "monthlyLimit": 3000,
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "scrapedSuccessfully": true,
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "Sweego",
-    "url": "https://api.sweego.io/billing/plans",
+    "url": "https://www.sweego.io/pricing",
     "dailyLimit": 100,
     "monthlyLimit": 3000,
-    "note": null,
-    "lastScraped": "2026-12-09T19:53:39.393Z",
+    "estimated": "monthly",
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
-    "name": "Maileroo",
-    "dailyLimit": 3000,
-    "monthlyLimit": 3000,
-    "url": "https://maileroo.com/pricing",
-    "lastScraped": "2026-09-13T11:00:32.547Z",
-    "scrapedSuccessfully": false,
-    "lastChanged": "2026-09-14T11:38:12.336Z",
-    "previousMonthlyLimit": 3000
+    "name": "Emitlo",
+    "url": "https://emitlo.com/en/",
+    "dailyLimit": 400,
+    "monthlyLimit": 2000,
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "scrapedSuccessfully": true,
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "SMTP2GO",
     "url": "https://www.smtp2go.com/pricing/",
     "dailyLimit": 200,
     "monthlyLimit": 1000,
-    "note": null,
-    "lastScraped": "2026-12-09T19:53:28.755Z",
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "MailerSend",
     "url": "https://www.mailersend.com/help/plans-features-and-limits",
     "dailyLimit": 100,
     "monthlyLimit": 500,
-    "note": null,
-    "lastScraped": "2026-12-09T19:53:19.886Z",
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
+  },
+  {
+    "name": "Lettermint",
+    "url": "https://lettermint.co/pricing",
+    "dailyLimit": null,
+    "monthlyLimit": 300,
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "scrapedSuccessfully": true,
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   },
   {
     "name": "Postmark",
     "url": "https://postmarkapp.com/pricing",
-    "dailyLimit": 100,
+    "dailyLimit": null,
     "monthlyLimit": 100,
-    "note": "Free Developer plan",
-    "lastScraped": "2026-12-09T19:53:33.590Z",
+    "estimated": null,
+    "lastScraped": "2026-12-10T12:16:06.518Z",
     "scrapedSuccessfully": true,
-    "lastChanged": null
+    "lastChanged": null,
+    "previousMonthlyLimit": null
   }
 ]

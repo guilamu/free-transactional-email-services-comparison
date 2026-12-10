@@ -2,24 +2,70 @@
 
 const fs = require('fs');
 
-// Entry banner
-console.log('🚀 Starting email service scraper with change tracking...\n');
 
-// Fallback data - accurate as of October 2025
-const fallbackData = [
-  { name: 'SendPulse', dailyLimit: 400, monthlyLimit: 12000, url: 'https://sendpulse.com/prices/smtp' },
-  { name: 'Brevo (Sendinblue)', dailyLimit: 300, monthlyLimit: 9000, url: 'https://www.brevo.com/pricing/' },
-  { name: 'Mailjet', dailyLimit: 200, monthlyLimit: 6000, url: 'https://www.mailjet.com/pricing/' },
-  { name: 'Mailgun', dailyLimit: 100, monthlyLimit: 3000, url: 'https://www.mailgun.com/pricing/' },
-  { name: 'Resend', dailyLimit: 100, monthlyLimit: 3000, url: 'https://resend.com/pricing' },  
-  { name: 'SMTP2GO', dailyLimit: 200, monthlyLimit: 1000, url: 'https://www.smtp2go.com/pricing/' },
-  { name: 'Mailtrap', dailyLimit: 33, monthlyLimit: 1000, url: 'https://mailtrap.io/pricing/' },
-  { name: 'MailerSend', dailyLimit: 100, monthlyLimit: 500, url: 'https://www.mailersend.com/help/plans-features-and-limits' },
-  { name: 'Postmark', dailyLimit: 100, monthlyLimit: 100, url: 'https://postmarkapp.com/pricing' },
-  { name: 'Maileroo', dailyLimit: 3000, monthlyLimit: 3000, url: 'https://maileroo.com/pricing' },
-  { name: 'Sweego', dailyLimit: 100, monthlyLimit: 3000, url: 'https://api.sweego.io/billing/plans' },
-  { name: 'EmailLabs', dailyLimit: 300, monthlyLimit: 9000, url: 'https://emaillabs.io/en/plan-comparison/' }
+
+// Pages actually fetched by the scraper. `url` in fallbackData is the public link shown on the site.
+const servicesToScrape = [
+  { name: 'SendPulse', url: 'https://sendpulse.com/prices/smtp' },
+  { name: 'Mailgun', url: 'https://www.mailgun.com/pricing/' },
+  { name: 'MailerSend', url: 'https://www.mailersend.com/help/plans-features-and-limits' },
+  { name: 'Resend', url: 'https://resend.com/pricing' },
+  { name: 'Brevo (Sendinblue)', url: 'https://www.brevo.com/pricing/' },
+  { name: 'Mailjet', url: 'https://www.mailjet.com/pricing/' },
+  { name: 'SMTP2GO', url: 'https://www.smtp2go.com/pricing/' },
+  { name: 'Mailtrap', url: 'https://mailtrap.io/pricing/' },
+  { name: 'Postmark', url: 'https://postmarkapp.com/pricing' },
+  { name: 'Maileroo', url: 'https://maileroo.com/pricing' },
+  { name: 'Sweego', url: 'https://api.sweego.io/billing/plans' },
+  { name: 'EmailLabs', url: 'https://emaillabs.io/en/plan-comparison/' },
+  { name: 'Emitlo', url: 'https://emitlo.com/en/' },
+  { name: 'Bavimail', url: 'https://bavimail.com/pricing' },
+  { name: 'AgentiSend', url: 'https://agentisend.com/pricing' },
+  { name: 'SMTPfast', url: 'https://smtpfa.st/pricing' },
+  { name: 'Sendkit', url: 'https://sendkit.dev/en/pricing' },
+  { name: 'Lettermint', url: 'https://lettermint.co/pricing' }
 ];
+
+// Curated fallback data, used only for a provider that has never been scraped
+// successfully (otherwise the last known values from data.json are kept).
+// dailyLimit: null = no daily cap. estimated: which figure is derived (x30 or /30)
+// rather than published by the provider.
+const fallbackData = [
+  { name: 'SendPulse', dailyLimit: 400, monthlyLimit: 12000, estimated: 'daily', url: 'https://sendpulse.com/prices/smtp' },
+  { name: 'Brevo (Sendinblue)', dailyLimit: 300, monthlyLimit: 9000, estimated: 'monthly', url: 'https://www.brevo.com/pricing/' },
+  { name: 'Mailjet', dailyLimit: 200, monthlyLimit: 6000, url: 'https://www.mailjet.com/pricing/' },
+  { name: 'Mailgun', dailyLimit: 100, monthlyLimit: 3000, estimated: 'monthly', url: 'https://www.mailgun.com/pricing/' },
+  { name: 'Resend', dailyLimit: 100, monthlyLimit: 3000, url: 'https://resend.com/pricing' },
+  { name: 'SMTP2GO', dailyLimit: 200, monthlyLimit: 1000, url: 'https://www.smtp2go.com/pricing/' },
+  { name: 'Mailtrap', dailyLimit: 150, monthlyLimit: 4000, url: 'https://mailtrap.io/pricing/' },
+  { name: 'MailerSend', dailyLimit: 100, monthlyLimit: 500, url: 'https://www.mailersend.com/help/plans-features-and-limits' },
+  { name: 'Postmark', dailyLimit: null, monthlyLimit: 100, url: 'https://postmarkapp.com/pricing' },
+  { name: 'Maileroo', dailyLimit: null, monthlyLimit: 3000, url: 'https://maileroo.com/pricing' },
+  { name: 'Sweego', dailyLimit: 100, monthlyLimit: 3000, estimated: 'monthly', url: 'https://www.sweego.io/pricing' },
+  { name: 'EmailLabs', dailyLimit: 300, monthlyLimit: 9000, url: 'https://emaillabs.io/en/plan-comparison/' },
+  { name: 'Emitlo', dailyLimit: 400, monthlyLimit: 2000, url: 'https://emitlo.com/en/' },
+  { name: 'Bavimail', dailyLimit: 200, monthlyLimit: 6000, url: 'https://bavimail.com/pricing' },
+  { name: 'AgentiSend', dailyLimit: 170, monthlyLimit: 5000, url: 'https://agentisend.com/pricing' },
+  { name: 'SMTPfast', dailyLimit: null, monthlyLimit: 3000, url: 'https://smtpfa.st/pricing' },
+  { name: 'Sendkit', dailyLimit: 100, monthlyLimit: 3000, url: 'https://sendkit.dev/en/pricing' },
+  { name: 'Lettermint', dailyLimit: null, monthlyLimit: 300, url: 'https://lettermint.co/pricing' }
+];
+const FALLBACK_VERIFIED = '2026-12-10T00:00:00.000Z';
+
+// Strip tags/scripts from HTML and collapse whitespace
+function toPlain(html) {
+  return html
+    .replace(/<script[^]*?<\/script>/gi, ' ')
+    .replace(/<style[^]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;| /g, ' ')
+    .replace(/&rarr;/g, '→')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ');
+}
+
+// "12,000" / "12.000" / "12 000" -> 12000
+const num = s => parseInt(String(s).replace(/[^\d]/g, ''), 10);
 
 // Load previous data if exists
 function loadPreviousData() {
@@ -41,8 +87,65 @@ function extractFromText(rawText, name) {
 
   // Normalize common whitespace quirks
   const text = rawText.replace(/\u00A0/g, ' ');
-  const lowerText = text.toLowerCase();
-  
+
+// --- Emitlo --- "2,000 → 12,000 emails for early signups 400 emails / day"
+if (name === 'Emitlo') {
+  const page = toPlain(text);
+  const m = page.match(/(\d[\d,.]*)\s*(?:→|->)\s*(\d[\d,.]*)\s*emails\s*for\s*early\s*sign-?ups\s*(\d[\d,.]*)\s*emails\s*\/\s*day/i);
+  if (m) {
+    return {
+      dailyLimit: num(m[3]),
+      monthlyLimit: num(m[1]),
+      note: `${num(m[2]).toLocaleString('en-US')}/month for early sign-ups`
+    };
+  }
+  return null;
+}
+
+// --- Bavimail --- Free card comes first: "200 daily outbound emails ... 6,000 total monthly emails"
+if (name === 'Bavimail') {
+  const page = toPlain(text);
+  const d = page.match(/(\d[\d,]*)\s*daily\s*outbound\s*emails/i);
+  const m = page.match(/(\d[\d,]*)\s*total\s*monthly\s*emails/i);
+  if (d && m) return { dailyLimit: num(d[1]), monthlyLimit: num(m[1]), note: null };
+  return null;
+}
+
+// --- AgentiSend --- "No card, no expiry 5,000 emails a month Up to 170 a day"
+if (name === 'AgentiSend') {
+  const page = toPlain(text);
+  const m =
+    page.match(/No\s*card,\s*no\s*expiry\s*(\d[\d,]*)\s*emails\s*a\s*month\s*Up\s*to\s*(\d[\d,]*)\s*a\s*day/i) ||
+    page.match(/on\s*Free[^.]{0,60}?(\d[\d,]*)\s*emails\s*a\s*month,\s*up\s*to\s*(\d[\d,]*)\s*a\s*day/i);
+  if (m) return { dailyLimit: num(m[2]), monthlyLimit: num(m[1]), note: null };
+  return null;
+}
+
+// --- SMTPfast --- "Free ... $0 forever 3,000 emails/month" (no daily cap published)
+if (name === 'SMTPfast') {
+  const page = toPlain(text);
+  const m = page.match(/\$0\s*forever\s*(\d[\d,]*)\s*emails\s*\/\s*month/i);
+  if (m) return { dailyLimit: null, monthlyLimit: num(m[1]), note: null };
+  return null;
+}
+
+// --- Sendkit --- "Free $0 /month ... 3,000 emails/month" + "limited to 100 emails per day"
+if (name === 'Sendkit') {
+  const page = toPlain(text);
+  const m = page.match(/Free\s*\$0\s*\/\s*month[^]{0,200}?(\d[\d,]*)\s*emails\s*\/\s*month/i);
+  const d = page.match(/Free\s*plan\s*is\s*limited\s*to\s*(\d[\d,]*)\s*emails\s*per\s*day/i);
+  if (m && d) return { dailyLimit: num(d[1]), monthlyLimit: num(m[1]), note: null };
+  return null;
+}
+
+// --- Lettermint --- "Free 300 emails/month" (daily cap removed in 2025)
+if (name === 'Lettermint') {
+  const page = toPlain(text);
+  const m = page.match(/Free\s*(\d[\d,.]*)\s*emails\s*\/\s*month/i);
+  if (m) return { dailyLimit: null, monthlyLimit: num(m[1]), note: null };
+  return null;
+}
+
 // --- EmailLabs ---
 if (name === 'EmailLabs') {
   const page = text.replace(/\s+/g, ' ');
@@ -115,6 +218,7 @@ if (name === 'Sweego') {
           return {
             dailyLimit: daily,
             monthlyLimit: daily * 30,
+            estimated: 'monthly',
             note: null
           };
         }
@@ -127,10 +231,14 @@ if (name === 'Sweego') {
 
 // --- Maileroo ---
 if (name === 'Maileroo') {
-  // Normalize whitespace for robust matching
-  const page = text.replace(/\s+/g, ' ');
+  // No daily cap is published: dailyLimit stays null
+  const page = toPlain(text);
 
-  // Prefer the "outbound emails per month" phrasing from the help page
+  // Pricing page: "Outbound Emails 3,000 /per month"
+  const card = page.match(/Outbound\s*Emails\s*(\d[\d,]*)\s*\/\s*per\s*month/i);
+  if (card) return { dailyLimit: null, monthlyLimit: num(card[1]), note: null };
+
+  // Help page phrasing
   // Examples on page: "up to 3,000 outbound emails per month + 1,000 inbound emails"
   const monthlyOutbound =
     page.match(/up\s*to\s*(\d{1,3}(?:,\d{3})*)\s*outbound\s*emails?\s*(?:per|\/)\s*month/i) ||
@@ -140,7 +248,7 @@ if (name === 'Maileroo') {
     const monthly = parseInt(monthlyOutbound[1].replace(/,/g, ''), 10);
     // Daily = floor(monthly/30)
     return {
-      dailyLimit: Math.floor(monthly / 30),
+      dailyLimit: null,
       monthlyLimit: monthly,
       note: null
     };
@@ -151,7 +259,7 @@ if (name === 'Maileroo') {
   if (nearbyOutbound) {
     const monthly = parseInt(nearbyOutbound[1].replace(/,/g, ''), 10);
     return {
-      dailyLimit: Math.floor(monthly / 30),
+      dailyLimit: null,
       monthlyLimit: monthly,
       note: null
     };
@@ -164,7 +272,7 @@ if (name === 'Maileroo') {
   if (allMonthly.length) {
     const monthly = Math.min(...allMonthly.map(x => x.n));
     return {
-      dailyLimit: Math.floor(monthly / 30),
+      dailyLimit: null,
       monthlyLimit: monthly,
       note: null
     };
@@ -196,9 +304,10 @@ if (name === 'Mailtrap') {
       : Math.floor(monthly / 30);
 
     return {
-      dailyLimit: daily,              // 150
-      monthlyLimit: monthly,          // 3,500
-      note: 'Email API/SMTP'
+      dailyLimit: daily,
+      monthlyLimit: monthly,
+      estimated: dayMatch ? null : 'daily',
+      note: null
     };
   }
 
@@ -229,7 +338,7 @@ if (name === 'Postmark') {
 
   if (monthly && monthly > 0) {
     return {
-      dailyLimit: monthly,           // consigne: daily = monthly pour Postmark
+      dailyLimit: null,              // no daily cap on the free plan
       monthlyLimit: monthly,
       note: 'Free Developer plan'
     };
@@ -237,42 +346,7 @@ if (name === 'Postmark') {
   return null;
 }
 
-// --- Amazon SES ---
-if (name === 'Amazon SES') {
-  // Normalize whitespace to make regex more reliable
-  const page = text.replace(/\s+/g, ' ');
-
-  // Match phrases like: "3,000 message charges free each month" or "up to 3,000 ... free each month"
-  const freeTierMatch =
-    page.match(/(\d{1,3}(?:,\d{3})*)\s*(?:message|messages|email|emails)\s*(?:charges\s*)?(?:free|included)[^.]{0,120}?(?:per|each)\s*(?:month|mo)/i) ||
-    page.match(/up\s*to\s*(\d{1,3}(?:,\d{3})*)\s*(?:message|messages)\s*(?:charges\s*)?free[^.]{0,120}?(?:per|each)\s*(?:month|mo)/i);
-
-  if (freeTierMatch) {
-    const monthly = parseInt(freeTierMatch[1].replace(/,/g, ''), 10);
-    const daily = Math.floor(monthly / 30);
-    return {
-      dailyLimit: daily,                // 3,000 ⇒ 100/day
-      monthlyLimit: monthly,            // 3,000
-      note: 'First 12 months'
-    };
-  }
-
-  // Optional: legacy EC2-only free allowance safeguard if ever present verbatim
-  const ec2Match = page.match(/(\d{1,3}(?:,\d{3})*)\s*emails?\s*per\s*month\s*free[^.]{0,80}?Amazon\s*EC2/i);
-  if (ec2Match) {
-    const monthly = parseInt(ec2Match[1].replace(/,/g, ''), 10);
-    return {
-      dailyLimit: Math.floor(monthly / 30),
-      monthlyLimit: monthly,
-      note: 'EC2 context'
-    };
-  }
-
-  return null;
-}
-
-  
-  // --- SendPulse ---
+// --- SendPulse ---
   if (name === 'SendPulse') {
     // Look for "Free" and a monthly number near it
     const monthMatch =
@@ -282,7 +356,7 @@ if (name === 'Amazon SES') {
       const monthly = parseInt(monthMatch[1].replace(/,/g, ''), 10);
       if (monthly > 0) {
         const daily = Math.floor(monthly / 30);
-        return { dailyLimit: daily, monthlyLimit: monthly, note: null };
+        return { dailyLimit: daily, monthlyLimit: monthly, estimated: 'daily', note: null };
       }
     }
     return null;
@@ -294,7 +368,7 @@ if (name === 'Amazon SES') {
     if (dailyMatch) {
       const daily = parseInt(dailyMatch[1].replace(/,/g, ''), 10);
       if (daily > 0) {
-        return { dailyLimit: daily, monthlyLimit: daily * 30, note: 'Free plan - no credit card required' };
+        return { dailyLimit: daily, monthlyLimit: daily * 30, estimated: 'monthly', note: null };
       }
     }
     return null;
@@ -355,7 +429,7 @@ if (name === 'MailerSend') {
 // --- Resend ---
 if (name === 'Resend') {
   // Normaliser les espaces pour fiabiliser les regex
-  const page = text.replace(/\s+/g, ' ');
+  const page = toPlain(text);
 
   // 1) Mensuel: ancrer sur "Free" puis capter "X,XXX emails / mo" ou "per month"
   const freeMonthlyMatch =
@@ -377,7 +451,7 @@ if (name === 'Resend') {
   if (freeMonthlyMatch) {
     const monthly = parseInt(freeMonthlyMatch[1].replace(/,/g, ''), 10);
     if (monthly > 0) {
-      return { dailyLimit: Math.floor(monthly / 30), monthlyLimit: monthly, note: null };
+      return { dailyLimit: Math.floor(monthly / 30), monthlyLimit: monthly, estimated: 'daily', note: null };
     }
   }
 
@@ -388,7 +462,7 @@ if (name === 'Resend') {
   if (allMonthly.length) {
     const monthly = Math.min(...allMonthly);
     if (monthly > 0 && monthly <= 5000) {
-      return { dailyLimit: Math.floor(monthly / 30), monthlyLimit: monthly, note: null };
+      return { dailyLimit: Math.floor(monthly / 30), monthlyLimit: monthly, estimated: 'daily', note: null };
     }
   }
 
@@ -446,7 +520,7 @@ if (name === 'Resend') {
     if (dailyMatch) {
       const daily = parseInt(dailyMatch[1].replace(/,/g, ''), 10);
       if (daily > 0) {
-        return { dailyLimit: daily, monthlyLimit: daily * 30, note: null };
+        return { dailyLimit: daily, monthlyLimit: daily * 30, estimated: 'monthly', note: null };
       }
     }
     return null;
@@ -460,7 +534,7 @@ if (name === 'Resend') {
       const daily = parseInt(dailyMatch[1].replace(/,/g, ''), 10);
       const monthly = monthMatch ? parseInt(monthMatch[1].replace(/,/g, ''), 10) : daily * 30;
       if (daily > 0 && monthly > 0) {
-        return { dailyLimit: daily, monthlyLimit: monthly, note: null };
+        return { dailyLimit: daily, monthlyLimit: monthly, estimated: monthMatch ? null : 'monthly', note: null };
       }
     }
     return null;
@@ -503,51 +577,27 @@ async function scrapeService(service) {
     console.log(`📧 ${service.name}`);
     console.log(` → Fetching ${service.url}...`);
     const response = await fetchWithHeaders(service.url, { timeoutMs: 15000 });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
+    let data = extractFromText(await response.text(), service.name);
 
-    const html = await response.text();
-    let data = extractFromText(html, service.name);
-
-    // FIX: If SMTP2GO pricing page fails, try the Support Free Plan article
+    // SMTP2GO: if the pricing page fails, try the support article about the free plan
     if (!data && service.name === 'SMTP2GO') {
       console.log(' → Primary failed, trying support article...');
-      const supportUrl = 'https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan';
-      const alt = await fetchWithHeaders(supportUrl, { timeoutMs: 15000 });
-      if (alt.ok) {
-        const altHtml = await alt.text();
-        const altData = extractFromText(altHtml, service.name);
-        if (altData) {
-          console.log(` ✓ Scraped from support: ${altData.dailyLimit}/day, ${altData.monthlyLimit}/month`);
-          return {
-            name: service.name,
-            url: service.url,
-            dailyLimit: altData.dailyLimit,
-            monthlyLimit: altData.monthlyLimit,
-            note: altData.note,
-            lastScraped: new Date().toISOString(),
-            scrapedSuccessfully: true
-          };
-        }
-      }
+      const alt = await fetchWithHeaders('https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan', { timeoutMs: 15000 });
+      if (alt.ok) data = extractFromText(await alt.text(), service.name);
     }
 
     if (!data) {
-      console.log(` ⚠️ Could not extract data, using fallback`);
+      console.log(' ⚠️ Could not extract data, keeping last known values');
       return null;
     }
 
-    console.log(` ✓ Scraped: ${data.dailyLimit}/day, ${data.monthlyLimit}/month`);
+    console.log(` ✓ Scraped: ${data.dailyLimit ?? 'no cap'}/day, ${data.monthlyLimit}/month`);
     return {
-      name: service.name,
-      url: service.url,
       dailyLimit: data.dailyLimit,
       monthlyLimit: data.monthlyLimit,
-      note: data.note,
-      lastScraped: new Date().toISOString(),
-      scrapedSuccessfully: true
+      estimated: data.estimated || null
     };
   } catch (error) {
     console.log(` ✗ Error: ${error.message}`);
@@ -556,116 +606,79 @@ async function scrapeService(service) {
 }
 
 async function scrapeAll() {
-  console.log('═══════════════════════════════════════\n');
+  console.log('🚀 Starting email service scraper\n');
 
-  // Load previous data to track changes
   const previousData = loadPreviousData();
-
-  const servicesToScrape = [
-    { name: 'SendPulse', url: 'https://sendpulse.com/prices/smtp' },
-    { name: 'Mailgun', url: 'https://www.mailgun.com/pricing/' },
-    { name: 'MailerSend', url: 'https://www.mailersend.com/help/plans-features-and-limits' },
-    { name: 'Resend', url: 'https://resend.com/pricing' },
-    { name: 'Brevo (Sendinblue)', url: 'https://www.brevo.com/pricing/' },
-    { name: 'Mailjet', url: 'https://www.mailjet.com/pricing/' },
-    { name: 'SMTP2GO', url: 'https://www.smtp2go.com/pricing/' },
-    { name: 'Mailtrap', url: 'https://mailtrap.io/pricing/' },
-    { name: 'Postmark', url: 'https://postmarkapp.com/pricing' },
-    { name: 'Maileroo', url: 'https://maileroo.com/help/what-are-the-difference-between-free-paid-plans/' },
-    { name: 'Sweego', url: 'https://api.sweego.io/billing/plans' },
-    { name: 'EmailLabs', url: 'https://emaillabs.io/en/plan-comparison/' }    
-  ];
-
+  const now = new Date().toISOString();
   const results = [];
 
-  // Try to scrape services
   for (const service of servicesToScrape) {
-    const data = await scrapeService(service);
-    if (data) {
-      results.push(data);
+    const curated = fallbackData.find(f => f.name === service.name) || {};
+    const previous = previousData.find(p => p.name === service.name);
+    const scraped = await scrapeService(service);
+
+    let entry;
+    if (scraped) {
+      entry = { ...scraped, lastScraped: now, scrapedSuccessfully: true };
+    } else if (previous) {
+      // Keep the last known values rather than a hardcoded snapshot
+      entry = {
+        dailyLimit: previous.dailyLimit ?? null,
+        monthlyLimit: previous.monthlyLimit,
+        estimated: previous.estimated || null,
+        lastScraped: previous.lastScraped || null,
+        scrapedSuccessfully: false
+      };
+    } else {
+      entry = {
+        dailyLimit: curated.dailyLimit ?? null,
+        monthlyLimit: curated.monthlyLimit,
+        estimated: curated.estimated || null,
+        lastScraped: FALLBACK_VERIFIED,
+        scrapedSuccessfully: false
+      };
     }
-    // Polite delay between requests
-    await new Promise(resolve => setTimeout(resolve, 2000));
-  }
 
-  console.log('\n═══════════════════════════════════════\n');
+    entry = { name: service.name, url: curated.url || service.url, ...entry };
 
-  // Add fallback data for services not scraped
-  const scrapedNames = results.map(r => r.name);
-  const missingServices = fallbackData.filter(f => !scrapedNames.includes(f.name));
-
-  console.log(`✓ Successfully scraped: ${results.length} services`);
-  console.log(`✓ Using fallback data: ${missingServices.length} services\n`);
-  
-  missingServices.forEach(service => {
-    // Find previous data for this service
-    const previous = previousData.find(p => p.name === service.name);
-    results.push({
-      ...service,
-      lastScraped: previous?.lastScraped || new Date().toISOString(),
-      scrapedSuccessfully: false,
-      // Preserve lastChanged if no new scrape
-      lastChanged: previous?.lastChanged || null,
-      // NEW: Preserve previous limit
-      previousMonthlyLimit: previous?.previousMonthlyLimit || null
-    });
-  });
-
-  // Check for changes and update lastChanged date
-  results.forEach(service => {
-    const previous = previousData.find(p => p.name === service.name);
+    // Change tracking
     if (previous) {
-      const limitsChanged =
-        previous.dailyLimit !== service.dailyLimit ||
-        previous.monthlyLimit !== service.monthlyLimit;
-      
-      if (limitsChanged) {
+      const changed =
+        (previous.dailyLimit ?? null) !== entry.dailyLimit ||
+        previous.monthlyLimit !== entry.monthlyLimit;
+      if (changed) {
         console.log(`🔄 CHANGE DETECTED: ${service.name}`);
-        console.log(` Old: ${previous.dailyLimit}/day, ${previous.monthlyLimit}/month`);
-        console.log(` New: ${service.dailyLimit}/day, ${service.monthlyLimit}/month`);
-        
-        service.lastChanged = new Date().toISOString();
-        // NEW: Store the OLD monthly limit so the UI can compare
-        service.previousMonthlyLimit = previous.monthlyLimit;
-        
+        console.log(`   ${previous.dailyLimit}/day, ${previous.monthlyLimit}/month → ${entry.dailyLimit}/day, ${entry.monthlyLimit}/month`);
+        entry.lastChanged = now;
+        entry.previousMonthlyLimit = previous.monthlyLimit;
       } else {
-        service.lastChanged = previous.lastChanged || null;
-        // NEW: Keep the old previousMonthlyLimit if nothing changed
-        service.previousMonthlyLimit = previous.previousMonthlyLimit;
+        entry.lastChanged = previous.lastChanged || null;
+        entry.previousMonthlyLimit = previous.previousMonthlyLimit ?? null;
       }
     } else {
-      // New service - set lastChanged to now
-      service.lastChanged = new Date().toISOString();
-      service.previousMonthlyLimit = null;
+      entry.lastChanged = null; // first appearance is not a change
+      entry.previousMonthlyLimit = null;
     }
-  });
 
-  // Sort by monthly limit (descending)
-  results.sort((a, b) => b.monthlyLimit - a.monthlyLimit);
+    results.push(entry);
+    await new Promise(resolve => setTimeout(resolve, 2000)); // polite delay
+  }
 
-  // Write to file
-  fs.writeFileSync('data.json', JSON.stringify(results, null, 2));
-  console.log(`\n✅ Processed ${results.length} services total`);
-  console.log(' - Scraped automatically daily: ' + results.filter(r => r.scrapedSuccessfully).length);
-  console.log(' - Using hardcoded fallback data: ' + results.filter(r => !r.scrapedSuccessfully).length);
-  console.log('\n📄 data.json updated successfully\n');
+  results.sort((a, b) => b.monthlyLimit - a.monthlyLimit || a.name.localeCompare(b.name));
+  fs.writeFileSync('data.json', JSON.stringify(results, null, 2) + '\n');
+
+  console.log('\n═══════════════════════════════════════');
+  console.log(`✅ ${results.length} services`);
+  console.log(' - scraped now: ' + results.filter(r => r.scrapedSuccessfully).length);
+  console.log(' - last known / curated values: ' + results.filter(r => !r.scrapedSuccessfully).length);
 }
 
-scrapeAll().catch(error => {
-  console.error('Fatal error:', error);
-  // Use complete fallback on failure
-  const previousData = loadPreviousData();
-  const fallbackWithDates = fallbackData.map(f => {
-    const previous = previousData.find(p => p.name === f.name);
-    return {
-      ...f,
-      lastScraped: previous?.lastScraped || new Date().toISOString(),
-      lastChanged: previous?.lastChanged || null,
-      scrapedSuccessfully: false,
-      previousMonthlyLimit: previous?.previousMonthlyLimit || null
-    };
+if (require.main === module) {
+  scrapeAll().catch(error => {
+    // data.json is left untouched: the previous version stays online
+    console.error('Fatal error:', error);
+    process.exitCode = 1;
   });
-  fallbackWithDates.sort((a, b) => b.monthlyLimit - a.monthlyLimit);
-  fs.writeFileSync('data.json', JSON.stringify(fallbackWithDates, null, 2));
-  console.log('⚠️ Using complete fallback data');
-});
+}
+
+module.exports = { extractFromText };

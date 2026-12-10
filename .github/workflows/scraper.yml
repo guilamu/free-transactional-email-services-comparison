@@ -3,49 +3,46 @@ name: Daily Email Service Scraper
 on:
   schedule:
     - cron: '0 6 * * *'  # Daily at 6 AM UTC
-  workflow_dispatch:      # Manual trigger only
-  # DO NOT include push trigger - it causes conflicts
+  workflow_dispatch:      # Manual trigger
+  # No push trigger: the job commits to main itself
 
 permissions:
   contents: write
 
+concurrency:
+  group: scraper
+  cancel-in-progress: false
+
 jobs:
   scrape-and-update:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
-      
+        uses: actions/checkout@v4
+
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '18'
-      
+          node-version: '22'
+
       - name: Run scraper
         run: node scraper.js
-      
-      - name: Show generated data
-        run: |
-          echo "Generated data.json:"
-          head -20 data.json
+
+      - name: Build page
+        run: node build-page.js
 
       - name: Update README
-        run: |
-          node update-readme.js
-          git add README.md
+        run: node update-readme.js
 
       - name: Commit and push changes
         run: |
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
-          git pull origin main --rebase || true
-          git add data.json
+          git add data.json index.html README.md
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
             git commit -m "Update pricing data [automated]"
-            git push origin main
+            git push origin HEAD:main
           fi
