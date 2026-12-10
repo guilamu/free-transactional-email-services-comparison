@@ -5,7 +5,7 @@
     "dailyLimit": 400,
     "monthlyLimit": 12000,
     "estimated": "daily",
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -16,7 +16,7 @@
     "dailyLimit": 300,
     "monthlyLimit": 9000,
     "estimated": "monthly",
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -27,7 +27,7 @@
     "dailyLimit": 300,
     "monthlyLimit": 9000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -38,7 +38,7 @@
     "dailyLimit": 200,
     "monthlyLimit": 6000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -49,7 +49,7 @@
     "dailyLimit": 200,
     "monthlyLimit": 6000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -60,7 +60,7 @@
     "dailyLimit": 170,
     "monthlyLimit": 5000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -71,7 +71,7 @@
     "dailyLimit": 150,
     "monthlyLimit": 4000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": "2026-04-10T07:22:08.276Z",
     "previousMonthlyLimit": 1000
@@ -82,7 +82,7 @@
     "dailyLimit": null,
     "monthlyLimit": 3000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -93,7 +93,7 @@
     "dailyLimit": 100,
     "monthlyLimit": 3000,
     "estimated": "monthly",
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -104,7 +104,7 @@
     "dailyLimit": 100,
     "monthlyLimit": 3000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -115,7 +115,7 @@
     "dailyLimit": 100,
     "monthlyLimit": 3000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -126,7 +126,7 @@
     "dailyLimit": null,
     "monthlyLimit": 3000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -137,7 +137,7 @@
     "dailyLimit": 100,
     "monthlyLimit": 3000,
     "estimated": "monthly",
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -149,7 +149,7 @@
     "monthlyLimit": 2000,
     "estimated": null,
     "lastScraped": "2026-12-10T12:16:06.518Z",
-    "scrapedSuccessfully": true,
+    "scrapedSuccessfully": false,
     "lastChanged": null,
     "previousMonthlyLimit": null
   },
@@ -159,7 +159,7 @@
     "dailyLimit": 200,
     "monthlyLimit": 1000,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -170,7 +170,7 @@
     "dailyLimit": 100,
     "monthlyLimit": 500,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -181,7 +181,7 @@
     "dailyLimit": null,
     "monthlyLimit": 300,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
@@ -192,7 +192,7 @@
     "dailyLimit": null,
     "monthlyLimit": 100,
     "estimated": null,
-    "lastScraped": "2026-12-10T12:16:06.518Z",
+    "lastScraped": "2026-12-10T21:53:25.297Z",
     "scrapedSuccessfully": true,
     "lastChanged": null,
     "previousMonthlyLimit": null
